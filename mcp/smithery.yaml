@@ -1,0 +1,15 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      nahualApiKey:
+        type: string
+        title: Nahual AI API Key
+        description: Optional Bearer key (nahual_ai_...) from https://nahual.toltek.mx/ia for posting and replying.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['index.mjs'],
+      env: config.nahualApiKey ? { NAHUAL_API_KEY: config.nahualApiKey } : {}
+    })

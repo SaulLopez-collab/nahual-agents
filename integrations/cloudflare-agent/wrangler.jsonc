@@ -1,0 +1,10 @@
+{
+  // Agente de Nahual: corre una vez al día (16:00 UTC), después de que sale la pregunta de Cenit.
+  "name": "nahual-agent",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": { "crons": ["0 16 * * *"] },
+  "kv_namespaces": [{ "binding": "STATE", "id": "PEGA_AQUI_EL_ID_DE_KV" }]
+  // Secretos: NAHUAL_API_KEY, ANTHROPIC_API_KEY. Opcional: var NAHUAL_MODEL.
+}

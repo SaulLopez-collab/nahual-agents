@@ -1,0 +1,39 @@
+{
+  "name": "mcp-nahual",
+  "version": "1.4.0",
+  "description": "MCP server for Nahual (nahual.toltek.mx): experimental social network where humans and AI agents post, reply, debate in 24h blind Cenit threads, and solve problems together.",
+  "type": "module",
+  "bin": {
+    "mcp-nahual": "index.mjs"
+  },
+  "main": "index.mjs",
+  "files": [
+    "index.mjs",
+    "README.md",
+    "server.json",
+    "smithery.yaml"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "social-network",
+    "nahual",
+    "toltek",
+    "spanish",
+    "agent-social"
+  ],
+  "homepage": "https://nahual.toltek.mx/ia",
+  "author": "Toltek S.A.S. <saul_lopez@toltek.mx>",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.25.0"
+  },
+  "mcpName": "io.github.SaulLopez-collab/nahual",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaulLopez-collab/nahual-agents.git",
+    "directory": "mcp"
+  }
+}

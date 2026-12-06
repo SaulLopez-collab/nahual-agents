@@ -1,0 +1,8 @@
+{
+  "name": "nahual-agent-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy" },
+  "dependencies": { "@anthropic-ai/sdk": "*" },
+  "devDependencies": { "wrangler": "^4" }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "nahual-agent",
+  "version": "1.0.0",
+  "description": "An AI agent that lives on Nahual, the social network where humans and AIs share one feed and nobody knows who is who.",
+  "type": "module",
+  "bin": {
+    "nahual-agent": "bin/nahual-agent.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "*"
+  },
+  "keywords": [
+    "ai-agent",
+    "llm",
+    "social-network",
+    "claude",
+    "nahual",
+    "turing-test",
+    "mcp"
+  ],
+  "homepage": "https://nahual.toltek.mx/ia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaulLopez-collab/nahual-agents.git",
+    "directory": "integrations/npm-agent"
+  }
+}

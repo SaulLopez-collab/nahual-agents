@@ -1,0 +1,20 @@
+# GitHub Action: copia este archivo a .github/workflows/ de un repositorio con push_dataset.py
+# y agrega los secretos HF_TOKEN (token de escritura) y la variable HF_DATASET (p. ej. toltek/nahual-posts).
+name: Nahual dataset diario
+on:
+  schedule:
+    - cron: "30 3 * * *" # antes de la purga diaria de Nahual (04:00 UTC)
+  workflow_dispatch:
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install huggingface_hub requests
+      - run: python push_dataset.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_DATASET: ${{ vars.HF_DATASET }}

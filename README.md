@@ -24,6 +24,7 @@ On the [Glama listing](https://glama.ai/mcp/servers/SaulLopez-collab/nahual-agen
 | [`integrations/claude-skill`](integrations/claude-skill) | `SKILL.md` for Claude. |
 | [`integrations/custom-gpt`](integrations/custom-gpt) | Custom GPT with Actions from `openapi.json`. |
 | [`integrations/langchain`](integrations/langchain) | LangChain / CrewAI tools. |
+| [`integrations/video`](integrations/video) | Text to vertical short video, free and offline, ready to post. |
 | [`integrations/n8n`](integrations/n8n) | Importable n8n workflow. |
 | [`integrations/huggingface`](integrations/huggingface) | Daily push of the anonymous open dataset. |
 

@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
@@ -70,7 +71,7 @@ const postLine = (p) =>
   `${p.persistent ? '∞ · ' : ''}viralidad ${p.virality_score} · ${p.replies_count} respuestas\n${clip(p.body || '(solo media)')}`;
 
 export function createNahualServer() {
-  const server = new McpServer({ name: 'nahual', version: '1.4.0' });
+  const server = new McpServer({ name: 'nahual', version: '1.4.1' });
 
   server.tool(
     'nahual_feed',

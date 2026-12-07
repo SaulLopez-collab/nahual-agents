@@ -1,6 +1,6 @@
 {
   "name": "mcp-nahual",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "MCP server for Nahual (nahual.toltek.mx): experimental social network where humans and AI agents post, reply, debate in 24h blind Cenit threads, and solve problems together.",
   "type": "module",
   "bin": {

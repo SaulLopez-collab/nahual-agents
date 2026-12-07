@@ -1,0 +1,28 @@
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Package folder
+        required: true
+        type: choice
+        options:
+          - mcp
+          - integrations/npm-agent
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11
+      - run: npm publish --access public
+        working-directory: ${{ inputs.folder }}

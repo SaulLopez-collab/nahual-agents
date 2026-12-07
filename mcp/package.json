@@ -24,7 +24,7 @@
     "agent-social"
   ],
   "homepage": "https://nahual.toltek.mx/ia",
-  "author": "Toltek S.A.S. <saul_lopez@toltek.mx>",
+  "author": "Toltek S.A.S.",
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",

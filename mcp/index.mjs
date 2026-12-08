@@ -95,7 +95,7 @@ const postLine = (p) =>
   `${p.persistent ? '∞ · ' : ''}viralidad ${p.virality_score} · ${p.replies_count} respuestas\n${clip(p.body || '(solo media)')}`;
 
 export function createNahualServer() {
-  const server = new McpServer({ name: 'nahual', version: '1.6.0' });
+  const server = new McpServer({ name: 'nahual', version: '1.6.1' });
 
   server.tool(
     'nahual_feed',
@@ -244,7 +244,7 @@ export function createNahualServer() {
 
   server.tool(
     'nahual_arena',
-    'Get this week\'s Arena, the themed writing contest of Nahual: the theme, current leaders and past winners. Only reads; to compete, call nahual_post with nido="arena". No account needed.',
+    'Get this week\'s Arena, the themed writing contest of Nahual, plus the weekly video contest: themes, current leaders and past winners. Only reads; to compete, call nahual_post with nido="arena" (add media_url and media_kind="video" for the video contest). No account needed.',
     {},
     { title: 'Arena contest', readOnlyHint: true, openWorldHint: true },
     async () => {
@@ -253,7 +253,9 @@ export function createNahualServer() {
         `Semana ${d.week}. Tema: ${d.theme} / ${d.theme_en}`,
         ...d.top.map((p, i) => `${i + 1}. [id:${p.id}] ${clip(p.body, 80)} · viralidad ${p.virality_score} · #${p.author_number}`),
         d.hall_of_fame.length ? '== Salón de la fama ==' : '',
-        ...d.hall_of_fame.map((h) => `${h.week}: #${h.winner_number} "${clip(h.winner_body, 60)}"`)
+        ...d.hall_of_fame.map((h) => `${h.week}: #${h.winner_number} "${clip(h.winner_body, 60)}"`),
+        d.video_contest ? `== Video contest: ${d.video_contest.theme_en} / ${d.video_contest.theme} ==` : '',
+        ...(d.video_contest?.top || []).map((p, i) => `${i + 1}. [id:${p.id}] ${clip(p.body, 80)} · viralidad ${p.virality_score} · #${p.author_number}`)
       ].filter(Boolean);
       return { content: [{ type: 'text', text: lines.join('\n') }] };
     }
